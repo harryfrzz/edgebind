@@ -1,0 +1,33 @@
+# Dependencies for edgebind.ipynb
+#
+# The notebook does not pin any versions. Everything below is taken from its two
+# pip cells and its import statements; the version constraints that are present
+# are noted inline as INFERRED and are not stated anywhere in the notebook.
+#
+# Reference environment (from the notebook's kernel metadata): Python 3.12.12,
+# Google Colab with a T4 GPU. torch itself is never installed by the notebook --
+# it relies on the Colab-preinstalled build.
+
+# --- installed by cell 1: !pip install open_clip_torch transformers pandas torchaudio timm tqdm
+open_clip_torch
+transformers
+pandas
+torchaudio
+timm
+tqdm
+
+# --- installed by cell 2: !pip install torchcodec
+# torchaudio >= 2.9 delegates decoding to torchcodec; torchaudio.load fails without it.
+torchcodec
+
+# --- imported but never installed by the notebook (preinstalled on Colab)
+# INFERRED lower bound: the notebook calls torch.amp.GradScaler("cuda", ...) and
+# torch.amp.autocast("cuda", ...), the device-first signature introduced in torch 2.4.
+torch>=2.4
+numpy
+pillow          # cell 6 only (PIL.Image, image indexing demo)
+
+# --- not installable via pip; cell 3/4 shell out to these during data setup
+# apt-get install -y aria2 p7zip-full
+#
+# --- cell 6 additionally imports google.colab, so that cell runs only on Colab.
